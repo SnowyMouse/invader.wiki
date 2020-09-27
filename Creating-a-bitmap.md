@@ -34,9 +34,9 @@ Here is an example color plate:
 
 ![Example color plate](https://i.imgur.com/nEwxU8W.png)
 
-invader-bitmap supports lossless formats such as TIFF, PNG, and TGA. Saving as a PNG or TGA presents the least hassles. For example, `data/invader_tutorial/bitmaps/example_color_plate.png`
+invader-bitmap supports lossless formats such as TIFF, PNG, and TGA. Saving as a PNG or TGA presents the least hassles, as libTIFF may have issues with certain TIFFs saved by image editors.
 
-> **Note:** To keep your tags organized, we recommend putting bitmaps inside of a folder called "bitmaps" unless the bitmap is used for lightmaps.
+> **Note:** To keep your tags organized, we recommend putting bitmaps inside of a folder called "bitmaps" unless the bitmap is used for lightmaps. For example, `data/invader_tutorial/bitmaps/example_color_plate.png`
 
 # Generating the bitmap tag
 
