@@ -34,7 +34,7 @@ Here is an example color plate:
 
 ![Example color plate](https://i.imgur.com/nEwxU8W.png)
 
-Save as a PNG file in your data folder. For example, `data/invader_tutorial/bitmaps/example_color_plate.png`
+invader-bitmap supports lossless formats such as TIFF, PNG, and TGA. Saving as a PNG or TGA presents the least hassles. For example, `data/invader_tutorial/bitmaps/example_color_plate.png`
 
 > **Note:** To keep your tags organized, we recommend putting bitmaps inside of a folder called "bitmaps" unless the bitmap is used for lightmaps.
 
@@ -42,7 +42,7 @@ Save as a PNG file in your data folder. For example, `data/invader_tutorial/bitm
 
 You can generate your bitmap tag using invader-bitmap. If the bitmap tag exists, any settings used in that will be re-used in invader-bitmap unless overridden with a command-line argument.
 
-Here is an example command which will generate a bitmap, searching for a bitmap at `data/invader_tutorial/bitmaps/example_color_plate` and then creating a bitmap called `tags/invader_tutorial/bitmaps/example_color_plate.bitmap`.
+For example, if your bitmap is at `invader_tutorial/bitmaps/example_color_plate`, you can use this command to generate the bitmap tag:
 
 ```
 invader-bitmap invader_tutorial/bitmaps/example_color_plate
