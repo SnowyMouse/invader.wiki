@@ -13,22 +13,22 @@ A color plate is a bitmap that contains all bitmaps to be put into the image edi
 On the top row of pixels, it can contain between 0 and 3 reserved colors:
 
 - Transparency - This is used for spacing out individual pixels
-- Sequence separator - This is used for separating image sequences (ignored if not a horizontal line that crosses the entire color plate)
+- Sequence divider - This is used for separating image sequences (ignored if not a horizontal line that crosses the entire color plate)
 - Spacing - This is used for changing the horizontal registration point of a bitmap
 
 ![Example colors](https://i.imgur.com/rlKKuTo.png)
 
 These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap.
 
-So, if you want transparency to be blue, you would set the first pixel to be #0000FF. If you wanted the sequence separator to be yellow, you'd set the second pixel to be #FFFF00. If you wanted the spacing to be orange, you'd set the third pixel to #FF7F00. The rest of the row must be the transparency color. If you don't want to set this, then you need to ensure that one of the colors after the third pixel is not the same as the transparency pixel. This is the only way to use all 16.78 million colors in a bitmap, but it limits you to only one bitmap total.
+So, if you want transparency to be blue, you would set the first pixel to be #0000FF. If you wanted the sequence divider to be yellow, you'd set the second pixel to be #FFFF00. If you wanted the spacing to be orange, you'd set the third pixel to #FF7F00. The rest of the row must be the transparency color. If you don't want to set this, then you need to ensure that one of the colors after the third pixel is not the same as the transparency pixel. This is the only way to use all 16.78 million colors in a bitmap, but it limits you to only one bitmap total.
 
 > **Note:** All of your bitmaps must be a power-of-two width and height (e.g. 32x256) unless the bitmap type is set to Sprites (generates sprite sheets instead of bitmap sequences) or Interface Bitmaps (generates no mipmaps).
 
-If you want to use a sequence separator, make sure the second row of the color plate is filled with the sequence separator color. Then, when you want to make another bitmap sequence, create another horizontal row in between the sequences.
+If you want to use a sequence divider, make sure the second row of the color plate is filled with the sequence divider color. Then, when you want to make another bitmap sequence, create another horizontal row in between the sequences.
 
-> **Note:** The sequence separator color is treated as transparency if the first pixel on a row is not the color. So, this color can be used for creating visual guides for editing purposes.
+> **Note:** The sequence divider color is treated as transparency if the first pixel on a row is not the color. So, this color can be used for creating visual guides for editing purposes.
 
-Colors used for spacing can be used to horizontally offset, while relative placement of the bitmap from the sequence separator vertically offsets the registration point. Registration point does not affect textures used for shading objects or level geometry, but it can affect HUD elements and particles.
+Colors used for spacing can be used to horizontally offset, while relative placement of the bitmap from the sequence divider vertically offsets the registration point. Registration point does not affect textures used for shading objects or level geometry, but it can affect HUD elements and particles.
 
 > **Note:** If you want a bitmap to be centered horizontally and vertically, do not use spacing colors and make sure the bitmap is vertically centered between the sequence borders. If the sequence borders are an even number of pixels, this is simple.
 
