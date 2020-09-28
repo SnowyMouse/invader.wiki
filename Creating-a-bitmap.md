@@ -13,7 +13,7 @@ A color plate is a bitmap that contains all bitmaps to be put into the image edi
 On the top row of pixels, it can contain between 0 and 3 reserved colors:
 
 - Transparency - This is used for spacing out individual pixels
-- Sequence divider - This is used for separating image sequences (ignored if not a horizontal line that crosses the entire color plate)
+- Sequence divider - This is used for separating bitmap sequences
 - Spacing - This is used for changing the horizontal registration point of a bitmap
 
 ![Example colors](https://i.imgur.com/rlKKuTo.png)
