@@ -56,9 +56,9 @@ If everything was done correctly, you will see output such as this:
 Found 5 bitmaps:
     Bitmap #0: 64x64, 6 mipmaps, X8R8G8B8 (32-bit color) - 0.021 MiB
     Bitmap #1: 64x64, 6 mipmaps, X8R8G8B8 (32-bit color) - 0.021 MiB
-    Bitmap #2: 128x64, 6 mipmaps, X8R8G8B8 (32-bit color) - 0.042 MiB
-    Bitmap #3: 128x64, 6 mipmaps, X8R8G8B8 (32-bit color) - 0.042 MiB
-    Bitmap #4: 32x64, 5 mipmaps, X8R8G8B8 (32-bit color) - 0.010 MiB
+    Bitmap #2: 128x64, 7 mipmaps, X8R8G8B8 (32-bit color) - 0.042 MiB
+    Bitmap #3: 128x64, 7 mipmaps, X8R8G8B8 (32-bit color) - 0.042 MiB
+    Bitmap #4: 32x64, 6 mipmaps, X8R8G8B8 (32-bit color) - 0.010 MiB
 Total: 0.135 MiB
 ```
 
