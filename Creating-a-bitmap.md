@@ -10,17 +10,15 @@ Please note that this tutorial will not teach you how to use an image editor. If
 
 A color plate is a bitmap that contains all bitmaps to be put into the image editor. Therefore, you should create a bitmap that can fit all of your bitmaps in it.
 
-On the top row of pixels, it can contain between 0 and 3 reserved colors:
+On the top row of pixels, it can contain up to three reserved colors:
 
-- Transparency - This is used for spacing out individual pixels
+- Transparency - This is used for spacing out individual pixels (required for the other two)
 - Sequence divider - This is used for separating bitmap sequences
 - Spacing - This is used for changing the horizontal registration point of a bitmap
 
 ![Example colors](https://i.imgur.com/rlKKuTo.png)
 
-These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap.
-
-So, if you want transparency to be blue, you would set the first pixel to be #0000FF. If you wanted the sequence divider to be yellow, you'd set the second pixel to be #FFFF00. If you wanted the spacing to be orange, you'd set the third pixel to #FF7F00. The rest of the row must be the transparency color. If you don't want to set this, then you need to ensure that one of the colors after the third pixel is not the same as the transparency pixel. This is the only way to use all 16.78 million colors in a bitmap, but it limits you to only one bitmap total.
+These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap. Any color you don't want to specify should be left as transparency. The sequence divider and spacing color must also not match. If there are more than three unique colors on the top row, then the whole color plate will be treated as one bitmap.
 
 > **Note:** All of your bitmaps must be a power-of-two width and height (e.g. 32x256) unless the bitmap type is set to Sprites (generates sprite sheets instead of bitmap sequences) or Interface Bitmaps (generates no mipmaps).
 
