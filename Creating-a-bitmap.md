@@ -132,7 +132,7 @@ palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
 
 This is simple:
 
-- If you only intend to support Halo PC, use 32-bit color (`-F 32-bit`).
+- If you only intend to support Halo PC, use 32-bit color (`-F 32-bit`). By default, this is used.
 - If you intend to support the Xbox version, use DXT1 for textures that don't have alpha, DXT3 for things that have definite shapes that need to be preserved in alpha, DXT5 for things like gradients (`-F dxt1`, `-F dxt3`, and `-F dxt5`).
 - If your bitmap is monochrome and you intend to support the Xbox version, use monochrome (`-F monochrome`). This format is ideal for HUDs.
 
