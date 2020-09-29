@@ -1,6 +1,6 @@
 This guide will tell you how to create a bitmap tag using invader-bitmap.
 
-**Table of contents:**
+**Contents:**
 - [Choosing an image editor](#choosing-an-image-editor)
 - [Setting up the color plate](#setting-up-the-color-plate)
 - [Generating the bitmap tag](#generating-the-bitmap-tag)
@@ -9,6 +9,8 @@ This guide will tell you how to create a bitmap tag using invader-bitmap.
     - [Cube maps](#cube-maps)
 
 # Choosing an image editor
+
+A color plate is a bitmap file used as input to make a bitmap tag.
 
 To create a color plate, you will need a raster image editor. Traditionally, Adobe Photoshop has been the main tool people have used in the past for editing Halo bitmaps, but there are free and open source options such as [Krita](https://krita.org/en/) or [GIMP](https://www.gimp.org/) which will work just as well.
 
