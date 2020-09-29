@@ -1,22 +1,29 @@
 This guide will tell you how to create a bitmap tag using invader-bitmap.
 
 **Contents:**
-- [Choosing an image editor](#choosing-an-image-editor)
-- [Setting up the color plate](#setting-up-the-color-plate)
+- [Making the color plate](#making-the-color-plate)
+    - [Choosing an image editor](#choosing-an-image-editor)
+    - [Setting up the color plate](#setting-up-the-color-plate)
 - [Generating the bitmap tag](#generating-the-bitmap-tag)
 - [Previewing the bitmap tag](#previewing-the-bitmap-tag)
 - [Other bitmap types](#other-bitmap-types)
     - [Cube maps](#cube-maps)
 
-# Choosing an image editor
+# Making the color plate
 
-A color plate is a bitmap file used as input to make a bitmap tag.
+A color plate is a bitmap file used as input to make a bitmap tag. This is the recommended way to make your bitmap, as this not only gives you control over sequences, but even if you don't plan on taking advantage of sequences, it isn't ambiguous what kind of input you're giving. This is because, while in some cases, you can use regular bitmaps as input, it isn't generally recommended, as some bitmaps may be mistakenly interpreted as a color plate.
+
+Here is an example color plate:
+
+![Example color plate](https://i.imgur.com/nEwxU8W.png)
+
+## Choosing an image editor
 
 To create a color plate, you will need a raster image editor. Traditionally, Adobe Photoshop has been the main tool people have used in the past for editing Halo bitmaps, but there are free and open source options such as [Krita](https://krita.org/en/) or [GIMP](https://www.gimp.org/) which will work just as well.
 
 Please note that this tutorial will not teach you how to use an image editor. If you want to learn how to use Photoshop, Krita, or GIMP, there are many tutorials on the Internet.
 
-# Setting up the color plate
+## Setting up the color plate
 
 A color plate is a bitmap that contains all bitmaps to be put into the image editor. Therefore, you should create a bitmap that can fit all of your bitmaps in it.
 
@@ -39,10 +46,6 @@ If you want to use a sequence divider, make sure the second row of the color pla
 Colors used for spacing can be used to horizontally offset, while relative placement of the bitmap from the sequence divider vertically offsets the registration point. Registration point does not affect textures used for shading objects or level geometry, but it can affect HUD elements and particles.
 
 > **Note:** If you want a bitmap to be centered horizontally and vertically, do not use spacing colors and make sure the bitmap is vertically centered between the sequence borders. If the sequence borders are an even number of pixels, this is simple.
-
-Here is an example color plate:
-
-![Example color plate](https://i.imgur.com/nEwxU8W.png)
 
 invader-bitmap supports lossless formats such as TIFF, PNG, and TGA. Saving as a PNG or TGA presents the least hassles, as libTIFF may have issues with certain TIFFs saved by image editors.
 
