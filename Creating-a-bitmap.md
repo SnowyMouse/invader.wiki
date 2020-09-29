@@ -1,5 +1,13 @@
 This guide will tell you how to create a bitmap tag using invader-bitmap.
 
+**Contents:**
+- [Choosing an image editor](#choosing-an-image-editor)
+- [Setting up the color plate](#setting-up-the-color-plate)
+- [Generating the bitmap tag](#generating-the-bitmap-tag)
+- [Previewing the bitmap tag](#previewing-the-bitmap-tag)
+- [Other bitmap types](#other-bitmap-types)
+    - [Cube maps](#cube-maps)
+
 # Choosing an image editor
 
 To create a color plate, you will need a raster image editor. Traditionally, Adobe Photoshop has been the main tool people have used in the past for editing Halo bitmaps, but there are free and open source options such as [Krita](https://krita.org/en/) or [GIMP](https://www.gimp.org/) which will work just as well.
@@ -73,3 +81,15 @@ invader-edit-qt invader_tutorial/bitmaps/example_color_plate.bitmap
 ```
 
 Once you've opened your bitmap tag, click "Preview bitmap" at the top of the window and you will see your bitmaps.
+
+# Other bitmap types
+
+The above guide applies to basic 2D textures, sprites, and interface bitmaps. However, there are other types of bitmaps you may want to create.
+
+## Cube maps
+
+Cube maps are textures used for skyboxes and environment mapping (e.g. fake reflections). A cube map is composed of six 2D textures. You can input cube maps by supplying a color plate with the cube map as a sequence or an unrolled cube map bitmap. For example, these two examples provide the same cubemap:
+
+![Example color plate cube map](https://i.imgur.com/kbXXGav.png)
+
+![Example unrolled cube map bitmap](https://i.imgur.com/O8o4X7t.png)
