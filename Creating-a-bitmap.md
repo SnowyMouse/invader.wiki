@@ -4,7 +4,14 @@ This guide will tell you how to create a bitmap tag using invader-bitmap.
 - [Making the color plate](#making-the-color-plate)
     - [Choosing an image editor](#choosing-an-image-editor)
     - [Setting up the color plate](#setting-up-the-color-plate)
-- [Generating the bitmap tag](#generating-the-bitmap-tag)
+- [Creating the bitmap tag](#creating-the-bitmap-tag)
+    - [Bitmap types](#bitmap-types)
+    - [Bitmap formats](#bitmap-formats)
+        - [Uncompressed bitmap formats](#uncompressed-bitmap-formats)
+        - [Block-compressed bitmap formats](#block-compressed-bitmap-formats)
+        - [More bitmap formats](#more-bitmap-formats)
+        - [Which bitmap format should I use?](#which-bitmap-format-should-i-use)
+    - [Generating the bitmap tag](#generating-the-bitmap-tag)
 - [Previewing the bitmap tag](#previewing-the-bitmap-tag)
 - [Other bitmap types](#other-bitmap-types)
     - [Cube maps](#cube-maps)
@@ -51,7 +58,85 @@ invader-bitmap supports lossless formats such as TIFF, PNG, and TGA. Saving as a
 
 > **Note:** To keep your tags organized, we recommend putting bitmaps inside of a folder called "bitmaps" unless the bitmap is used for lightmaps. For example, `data/invader_tutorial/bitmaps/example_color_plate.png`
 
-# Generating the bitmap tag
+# Creating the bitmap tag
+
+Now that you have your color plate, you will need to make your bitmap tag. You can either create it in a tag editor such as invader-edit-qt or with invader-bitmap. If the bitmap tag doesn't exist, you will need to supply a type. You may also want to supply a format, but this is optional.
+
+## Bitmap types
+
+When creating a bitmap that doesn't exist, you will need to choose a bitmap type. You can do this in invader-bitmap with `-T <type>`.
+
+Type              | Notes
+----------------- | ------------------------------------------------------------------------------
+2d-textures       | Basic texture; must be power-of-two
+3d-textures       | Like 2D texture, but bitmap sequences are treated as depth
+interface-bitmaps | Like 2D texture, but no mipmaps or power-of-two
+cube-maps         | Like 2D texture, but six textures form a face (see [Cube maps](#cube-maps))
+sprites           | Like 2D texture, but no power-of-two requirement & sprite sheets are generated
+
+## Bitmap formats
+
+In some cases, when creating a new bitmap tag, you may want to choose a format. By default, 32-bit color will be used, so this step is optional in most cases.
+
+### Uncompressed bitmap formats
+
+These formats are uncompressed and use explicit (not interpolated) RGB and/or alpha values. This results in higher quality bitmaps than using any of the block compressed formats, but it comes with a file size tradeoff.
+
+> **Note:** 32-bit environment_shader maps are slightly buggy on stock Halo: Combat Evolved without a mod.
+
+The exact storage format used will depend on the bitmap:
+
+- If 32-bit is specified and all pixels have 100% alpha, then X8R8G8B8 is used. Otherwise, A8R8G8B8 is used.
+- If 16-bit is specified and all pixels have 100% alpha, then R5G6B5 is used. If pixels have either 0% or 100% alpha, A1R5G5B5 is used. Otherwise, A4R4G4B4 is used.
+
+Format   | Storage  | Bits/px | Alpha | Red   | Green | Blue  | Notes
+-------- | -------- | ------- | ----- | ----- | ----- | ----- | ----------
+32-bit   | A8R8G8B8 | 32      | 8-bit | 8-bit | 8-bit | 8-bit |
+32-bit   | X8R8G8B8 | 32      |       | 8-bit | 8-bit | 8-bit | 100% alpha
+16-bit   | R5G6B5   | 16      |       | 5-bit | 6-bit | 5-bit | 100% alpha
+16-bit   | A1R5G5B5 | 16      | 1-bit | 5-bit | 5-bit | 5-bit |
+16-bit   | A4R4G4B4 | 16      | 4-bit | 4-bit | 4-bit | 4-bit |
+
+32-bit color and monochrome (with monochrome input) have zero quality loss. Unfortunately, Halo PC does not support monochrome, and it'd easily be the best choice for monochrome textures like HUD masks. So, the best format with zero loss in quality is 32-bit color. Obviously, this results in a larger file size, with a 1024x1024 bitmap taking up ~5.3 MiB and a 2048x2048 bitmap taking up ~21.3 MiB, with mipmaps included for both. Most bitmaps aren't going to be this big, so using 32-bit bitmaps for every single bitmap in a map file will probably only result in your map being around 200-400 MiB depending on the size of the map.
+
+16-bit color works well on some textures without any noticeable impact, such as noise maps and some simple textures, but it is subject to banding due to a lack of color depth. The color depth also gets significantly worse if you use an alpha channel.
+
+### Block-compressed bitmap formats
+
+These formats utilize block compression. Basically, each bitmap is separated into 4x4 blocks, and each block has two 16-bit (R5G6B5) colors which are interpolated at runtime. This provides massive space savings but at a significant loss in quality. Since the smallest block is 4x4, then mipmaps smaller than 4x4 will not be generated, nor will you be able to make bitmaps smaller than 4x4 while still being block-compressed.
+
+There is no difference in RGB quality between dxt1, dxt3, or dxt5. The only difference is in how alpha is handled. Therefore, if dxt3 or dxt5 is specified and a bitmap does not have transparency, then dxt1 will automatically be used to keep the size as small as possible.
+
+Format | Bits/px | Alpha              | Notes
+------ | ------- | ------------------ | --------------------------------------
+DXT1   | 4       |                    | 100% alpha
+DXT3   | 8       | 4-bit explicit     | Better for shapes like HUDs
+DXT5   | 8       | 4-bit interpolated | Better for alpha gradients like clouds
+
+dxt1 takes up very little space, but it's very lossy compression, and the image will lose finer details as a result - an issue that 16-bit often does not have. As such, it's quite bad on HUDs, detail maps, bumpmaps, and multipurpose maps, and, in our opinion, literally anything else. dxt3 and dxt5 use dxt1 for color, only differing in how alpha works. Alpha is explicit on dxt3, thus dxt3 works better for things that need definite shape such as HUD backgrounds. It will result in banding on gradients, however. dxt5 compresses alpha to be interpolated like the color, so it works better for more things than dxt3.
+
+> **Note:** Unless you intend to support the Xbox version of the game, it is not recommended to use block compression.
+
+### More bitmap formats
+
+These formats were originally available on Xbox and do not work on Halo PC without a mod. They all use explicit RGB and/or alpha. Also, if you use monochrome with a monochrome bitmap used as input, then there will be no loss in quality, allowing for a really decent space savings.
+
+Format       | Storage  | Bits/px | Alpha   | RGB     | Notes
+------------ | -------- | ------- | ------- | ------- | ---------------------
+monochrome   | A8Y8     | 16      | 8-bit   | 8-bit   | Intensity (R=G=B)
+monochrome   | A8       | 8       | 8-bit   |         | 100% intensity
+monochrome   | Y8       | 8       |         | 8-bit   | 100% alpha
+palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
+
+### Which bitmap format should I use?
+
+This is simple:
+
+- If you only intend to support Halo PC, use 32-bit color (`-F 32-bit`).
+- If you intend to support the Xbox version, use DXT1 for textures that don't have alpha, DXT3 for things that have definite shapes that need to be preserved in alpha, DXT5 for things like gradients (`-F dxt1`, `-F dxt3`, and `-F dxt5`).
+- If your bitmap is monochrome and you intend to support the Xbox version, use monochrome (`-F monochrome`). This format is ideal for HUDs.
+
+## Generating the bitmap tag
 
 You can generate your bitmap tag using invader-bitmap. If the bitmap tag exists, any settings used in that will be re-used in invader-bitmap unless overridden with a command-line argument.
 
