@@ -89,31 +89,21 @@ Ogg Vorbis (`-l 0.5`) | ~160   kbps (on average)  | Lossy; Transparent quality
 Ogg Vorbis (`-l 0.3`) | ~112   kbps (on average)  | Lossy; Oggenc default
 Xbox ADPCM            | ~390.8 kbps               | Lossy
 
+Ogg Vorbis provides a good tradeoff in terms of bitrate and quality. Using 0.5 is considered "transparent" (unnoticeable quality loss) provided you use a lossless audio input (if not, then you may need to use a higher quality value), and this also gives you lower bitrate and better quality than Xbox ADPCM.
+
+Xbox ADPCM does not compress as efficiently as Ogg Vorbis, but it decodes faster. In fact, on Xbox, it's more-or-less loaded directly. Even so, we don't recommend you use this for anything in newer assets unless you intend to support the Xbox version of the game.
+
+Using 16-bit PCM requires little to no processing, making it the fastest format to decode since it more-or-less gets loaded directly, but it does have a very high bitrate. This can make sounds become massive really quickly. FLAC, on the other hand, is compressed and supports up to 32-bit integer PCM samples. This makes it more flexible and better in bitrate. However, the actual compression ratio you get will vary sound-to-sound.
+
+While 16-bit PCM works in the Halo engine, it requires a mod to do so. FLAC does not work on the Halo engine, and invader-build will not allow you to make maps for the original Halo engine that use it.
+
 ### Which audio format should I use?
 
-There are two options: lossless and lossy. Both have their pros and cons. You will need to specify an audio format every time you create a regular sound tag.
+This is simple:
 
-Note that unmodified Halo PC and Xbox only support lossy formats.
-
-#### Lossless
-
-Lossless means that the output is the same quality as the input. Of course, this is only true if your input bit depth, sample rate, and channel count matches your output. Halo only supports 22.05 kHz and 44.1 kHz, so supplying a 48 kHz input will require resampling which is lossy. And, of course, if your input is 24-bit PCM, then encoding to 16-bit PCM will be lossy, too.
-
-There are two lossless formats available: 16-bit PCM and FLAC.
-
-Using 16-bit PCM requires little to no processing, making it the fastest, but it does have a very high bitrate. This can make sounds become massive really quickly.
-
-FLAC is compressed and supports up to 32-bit integer PCM samples. This makes it more flexible and better in bitrate. However, the actual compression ratio you get will vary sound-to-sound.
-
-> **Note:** Unmodified Halo PC and Xbox do not support tags that have lossless data. The game can handle 16-bit PCM sounds, but you need a mod to enable this behavior. FLAC, on the other hand, cannot be decoded by Halo and will require modding to use it. Therefore, if your goal is to ensure compatibility across all versions of the game without mods, it is not recommended to use either lossless format.
-
-#### Lossy
-
-Lossy means that the output may not be the same quality as the input. Discarding information means that the sound can be smaller, but it also means that it will never be exactly the same.
-
-Ogg Vorbis provides a good tradeoff in terms of bitrate and quality. Using 0.5 is considered "transparent" (unnoticeable quality loss) provided you use a lossless audio input (if not, then you may need to use a higher quality value), and this also gives you lower bitrate and better quality than Xbox ADPCM. Like FLAC, the bitrate varies sound-to-sound.
-
-Xbox ADPCM does not compress as efficiently as Ogg Vorbis, but it decodes faster. Even so, we don't recommend you use this for anything in newer assets unless you intend to support the Xbox version of the game.
+- If you intend to support unmodified Halo PC, use Ogg Vorbis (`-F ogg-vorbis`).
+- If you intend to support Halo PC and you are okay with a mod requirement, use 16-bit PCM (`-F 16-bit-pcm`).
+- If you intend to support the Xbox version of Halo, use Xbox ADPCM (`-F xbox-adpcm`).
 
 ## Resampling and remixing
 
