@@ -73,7 +73,7 @@ You only need to input a class if you are creating a new sound tag or you want t
 
 If you are creating a sound tag that's longer than a second, you may want to split the permutations. You only have to specify this once in invader-sound (`-s`) or you can set it in the tag editor. You cannot, however, split dialogue.
 
-> **Note:** Playback issues may occur if you do not split the permutations (e.g. sound ending or restarting abrutply).
+Playback issues may occur if you do not split the permutations. Common issues include the sound ending or restarting abruptly.
 
 ## Audio formats
 
