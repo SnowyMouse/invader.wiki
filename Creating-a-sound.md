@@ -99,8 +99,8 @@ This is simple:
 
 - If you are creating a sound for the Xbox version of the game, use Xbox ADPCM (`-F xbox-adpcm`).
 - If you are creating a sound for the PC version of the game:
-    - Use Ogg Vorbis if you are creating a lengthy sound that isn't played very often such as music and dialogue (`-F ogg-vorbis`)
     - Use 16-bit PCM if you are okay with a mod requirement and high bitrate (`-F 16-bit-pcm`)
+    - Use Ogg Vorbis if you are creating a lengthy sound that isn't played very often such as music and dialogue (`-F ogg-vorbis`)
     - Use Xbox ADPCM if you are creating a sound that is played frequently and you want to support unmodified Halo PC (`-F xbox-adpcm`)
 
 ## Resampling and remixing
