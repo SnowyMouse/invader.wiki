@@ -123,7 +123,7 @@ Halo PC and Xbox also have a couple caveats:
 - If playing stereo, 3D sound does not work, and sound will play the same volume regardless of distance
 - 44.1 kHz mono does not work
 
-So, if your input is 44.1 kHz mono, you may want to have Invader mix it to stereo (`-C stereo`). If, however, you need the sound to be mono, you can force the sample rate to 22.05 kHz (`-r 22050`). Or, if your input sound is in stereo and you intend to use it as something that may benefit from 3D audio effects such as an explosion sound, you can have Invader mix it to 22.05 kHz mono (`-r 22050 -C mono`).
+So, if you intend to support the original Halo PC and Xbox games, then if your input is 44.1 kHz mono, you may want to have Invader mix it to stereo (`-C stereo`). If, however, you need the sound to be mono, you can force the sample rate to 22.05 kHz (`-r 22050`). Or, if your input sound is in stereo and you intend to use it as something that may benefit from 3D audio effects such as an explosion sound, you can have Invader mix it to 22.05 kHz mono (`-r 22050 -C mono`).
 
 ## Running invader-sound
 
