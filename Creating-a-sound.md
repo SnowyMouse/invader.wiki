@@ -100,7 +100,7 @@ While 16-bit PCM works in the Halo engine, it requires a mod to do so. FLAC does
 This is simple:
 
 - If you intend to support unmodified Halo PC, use Ogg Vorbis (`-F ogg-vorbis`).
-- If you intend to support Halo PC and you are okay with a mod requirement, use 16-bit PCM (`-F 16-bit-pcm`).
+- If you intend to support Halo PC and you are okay with a mod requirement and high bitrate, use 16-bit PCM (`-F 16-bit-pcm`).
 - If you intend to support the Xbox version of Halo, use Xbox ADPCM (`-F xbox-adpcm`).
 
 ## Resampling and remixing
