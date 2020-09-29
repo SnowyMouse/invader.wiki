@@ -174,7 +174,7 @@ Once you've opened your bitmap tag, click "Preview bitmap" at the top of the win
 
 # Other bitmap types
 
-The above guide applies to basic 2D textures, sprites, and interface bitmaps. However, there are other types of bitmaps you may want to create.
+The above guide applies to basic 2D textures, sprites, interface bitmaps, and 3D textures. However, there are other types of bitmaps you may want to create.
 
 ## Cube maps
 
