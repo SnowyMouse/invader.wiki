@@ -1,6 +1,6 @@
 This guide will tell you how to create a bitmap tag using invader-bitmap.
 
-**Contents:**
+**Table of contents:**
 - [Choosing an image editor](#choosing-an-image-editor)
 - [Setting up the color plate](#setting-up-the-color-plate)
 - [Generating the bitmap tag](#generating-the-bitmap-tag)
