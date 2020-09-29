@@ -8,7 +8,7 @@ This guide will tell you how to create a sound tag using invader-sound.
     - [Audio formats](#audio-formats)
         - [Which audio format should I use?](#which-audio-format-should-i-use)
     - [Resampling and remixing](#resampling-and-remixing)
-    - [Running invader-sound](#running-invader-sound)
+    - [Generating the sound tag](#generating-the-sound-tag)
 - [Previewing the sound tag](#previewing-the-sound-tag)
 
 # Setting up your sound tag data structure
@@ -113,7 +113,7 @@ Halo PC and Xbox also have a couple caveats:
 
 So, if you intend to support the original Halo PC and Xbox games, then if your input is 44.1 kHz mono, you may want to have Invader mix it to stereo (`-C stereo`). If, however, you need the sound to be mono, you can force the sample rate to 22.05 kHz (`-r 22050`). Or, if your input sound is in stereo and you intend to use it as something that may benefit from 3D audio effects such as an explosion sound, you can have Invader mix it to 22.05 kHz mono (`-r 22050 -C mono`).
 
-## Running invader-sound
+## Generating the sound tag
 
 Now that you've decided on what format, class, and sampling settings, you can create the sound tag. For example, if your sound tag is `characters/dog/sounds/whine` and you want it to be Ogg Vorbis with 0.6 compression, you can use this command to generate the sound tag:
 
