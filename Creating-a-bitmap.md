@@ -162,7 +162,7 @@ Total: 0.135 MiB
 
 # Previewing the bitmap tag
 
-You should preview your bitmap to make sure everything looks correctly.
+You should preview your bitmap to make sure everything looks correct.
 
 In invader-edit-qt, you can navigate to your bitmap. Alternatively, you can quickly open your bitmap tag in invader-edit-qt from the command line like this:
 
