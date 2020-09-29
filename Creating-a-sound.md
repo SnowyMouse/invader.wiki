@@ -87,21 +87,21 @@ Ogg Vorbis (`-l 0.5`) | ~160   kbps (on average)  | Lossy; Transparent quality
 Ogg Vorbis (`-l 0.3`) | ~112   kbps (on average)  | Lossy; Oggenc default
 Xbox ADPCM            | ~390.8 kbps               | Lossy
 
-Ogg Vorbis provides a good tradeoff in terms of bitrate and quality. Using 0.5 is considered "transparent" (unnoticeable quality loss) provided you use a lossless audio input (if not, then you may need to use a higher quality value), and this also gives you lower bitrate and better quality than Xbox ADPCM.
+Ogg Vorbis provides a good tradeoff in terms of bitrate and quality. Using 0.5 is considered "transparent" (unnoticeable quality loss) provided you use a lossless audio input (if not, then you may need to use a higher quality value), and this also gives you lower bitrate and better quality than Xbox ADPCM. However, Halo PC does not cache it very well, and it is slow to decode. Xbox ADPCM, on the other hand, does not compress as efficiently as Ogg Vorbis, but it decodes faster, and on Xbox, it's more-or-less loaded directly.
 
-Xbox ADPCM does not compress as efficiently as Ogg Vorbis, but it decodes faster. In fact, on Xbox, it's more-or-less loaded directly. Even so, we don't recommend you use this for anything in newer assets unless you intend to support the Xbox version of the game.
+Using 16-bit PCM requires little to no processing, making it the fastest format to decode since it more-or-less gets loaded directly, but it does have a very high bitrate. This can make sounds become massive really quickly. You will need a mod (e.g. Chimera) to enable support, as while it is supported by the Halo engine, it is disabled.
 
-Using 16-bit PCM requires little to no processing, making it the fastest format to decode since it more-or-less gets loaded directly, but it does have a very high bitrate. This can make sounds become massive really quickly. FLAC, on the other hand, is compressed and supports up to 32-bit integer PCM samples. This makes it more flexible and better in bitrate. However, the actual compression ratio you get will vary sound-to-sound.
-
-While 16-bit PCM works in the Halo engine, it requires a mod to do so. FLAC does not work on the Halo engine, and invader-build will not allow you to make maps for the original Halo engine that use it.
+FLAC, on the other hand, is compressed and supports up to 32-bit integer PCM samples. This makes it more flexible and better in bitrate, but it does not work on Halo PC, and invader-build will not allow you to build Halo PC or Xbox maps with FLAC.
 
 ### Which audio format should I use?
 
 This is simple:
 
-- If you intend to support unmodified Halo PC, use Ogg Vorbis (`-F ogg-vorbis`).
-- If you intend to support Halo PC and are okay with a mod requirement and high bitrate, use 16-bit PCM (`-F 16-bit-pcm`).
-- If you intend to support the Xbox version of Halo, use Xbox ADPCM (`-F xbox-adpcm`).
+- If you are creating a sound for the Xbox version of the game, use Xbox ADPCM (`-F xbox-adpcm`).
+- If you are creating a sound for the PC version of the game:
+    - Use Ogg Vorbis if you are creating a lengthy sound that isn't played very often such as music and dialogue (`-F ogg-vorbis`)
+    - Use 16-bit PCM if you are okay with a mod requirement and high bitrate (`-F 16-bit-pcm`)
+    - Use Xbox ADPCM if you are creating a sound that is played frequently and you want to support unmodified Halo PC (`-F xbox-adpcm`)
 
 ## Resampling and remixing
 
