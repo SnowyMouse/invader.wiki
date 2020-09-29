@@ -88,7 +88,7 @@ The above guide applies to basic 2D textures, sprites, and interface bitmaps. Ho
 
 ## Cube maps
 
-Cube maps are textures used for skyboxes and environment mapping (e.g. fake reflections). A cube map is composed of six 2D textures. You can input cube maps by supplying a color plate with the cube map as a sequence or an unrolled cube map bitmap. For example, these two examples result in the same cube map:
+Cube maps are textures used for skyboxes and environment mapping (e.g. fake reflections). A cube map is composed of six 2D textures. You can input cube maps by supplying a color plate with the cube map as a sequence or an unrolled cube map bitmap. For example, these two input bitmaps will result in the same cube map:
 
 ![Example color plate cube map](https://i.imgur.com/kbXXGav.png)
 
