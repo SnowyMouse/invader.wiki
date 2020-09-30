@@ -1,7 +1,7 @@
 This guide will tell you how to create a sound tag using invader-sound.
 
 **Contents:**
-- [Setting up your sound tag data structure](#setting-up-your-sound-tag-data-structure)
+- [Setting up your sound tag data folder](#setting-up-your-sound-tag-data-folder)
 - [Creating the sound tag](#creating-the-sound-tag)
     - [Sound class](#sound-class)
     - [Split permutations](#split-permutations)
@@ -10,16 +10,15 @@ This guide will tell you how to create a sound tag using invader-sound.
     - [Resampling and remixing](#resampling-and-remixing)
     - [Generating the sound tag](#generating-the-sound-tag)
 - [Previewing the sound tag](#previewing-the-sound-tag)
+- [Setting up pitch ranges](#setting-up-pitch-ranges)
 
-# Setting up your sound tag data structure
+# Setting up your sound tag data folder
 
 Navigate to your data directory and create a directory where your sound tag will be relative to your tags directory. So, if you want your sound tag to be at `characters/dog/sounds/whine.sound`, you would create a directory called `whine` in `data/characters/dog/sounds`.
 
 If you do not intend on using pitch ranges, simply place your WAVs or FLACs in the main directory.
 
-If you intend on using pitch ranges, create a directory for each pitch range. Place your WAVs or FLACs in the directories. Do not put WAVs or FLACs in the main directory in this case.
-
-> **Note:** Pitch ranges are used for sounds that may be played at different pitches depending on a state. This is good for things like engine or charging sound effects, which may dynamically increase or decrease in pitch depending on the status of the vehicle or weapon, respectively.
+If you do intend on using pitch ranges, create a directory for each pitch range. Place your WAVs or FLACs in the directories. Do not put WAVs or FLACs in the main directory in this case. See [Setting up pitch ranges](#setting-up-pitch-ranges) for information on how to set up pitch ranges after you've created your sound tag.
 
 > **Note:** Using FLACs instead of WAVs is recommended to keep the size of your data directory down.
 
@@ -132,3 +131,16 @@ invader-edit-qt characters/dog/sounds/whine.sound
 ```
 
 Once you've opened your sound tag, click "Preview sound" at the top of the window and you will be able to play back your sounds.
+
+# Setting up pitch ranges
+
+Pitch ranges are used for sound effects that play at variable pitches. For example, a vehicle engine may increase in pitch as the vehicle gets faster. When a sound becomes too high in pitch, it may sound distorted, so you may want to play a different sound, instead.
+
+Once you have made a sound tag, you can edit pitch ranges. You can edit your pitch ranges by opening your tag in a tag editor such as invader-edit-qt.
+
+You will find there are three values in pitch ranges:
+- Natural pitch ("bend" in which this sound plays normally)
+- Bend bounds (minimum and maximum "bend" to play this sound)
+- Actual permutation count (you can't edit this; it's the number of "real" permutations versus split permutations)
+
+So, if you set the bend bounds to 2 - 3 and set the natural pitch to 2.5, then the pitch range will be used when the sound gets a bend of 2 to 3. At 2, it will play at 80% speed, then at 2.5, it will play at 100% speed, and lastly, at 3, it will play at 120% speed.
