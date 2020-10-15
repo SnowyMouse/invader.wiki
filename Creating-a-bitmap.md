@@ -43,6 +43,8 @@ A color plate can optionally have a color plate key. This is required for bitmap
 - Sequence divider - This is used for separating bitmap sequences
 - Spacing - This is used for changing the horizontal registration point of a bitmap
 
+> **Note:** When checking if a pixel is one of the three reserved colors, the alpha channel is ignored. For example, if you use #0000FF as a transparency color, any pixels with #0000FF as the color will be treated as transparency regardless of their alpha channel or the color plate key's alpha channel.
+
 ![Example colors](https://i.imgur.com/rlKKuTo.png)
 
 These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap. You do not need to specify all three colors (simply leave them as the same color as transparency), but there are a few requirements for the key to be valid:
@@ -54,8 +56,6 @@ The color plate is read slightly differently if you do not set a sequence divide
 - Spacing will be set to #00FFFF regardless of if you try to set it to anything else
     - invader-bitmap will error if you try to set spacing to anything besides #00FFFF if sequence divider is not set, as this may produce unintended results if it simply ignored it like what tool.exe does
 - The transparency color will be treated as the sequence divider color
-
-> **Note:** When checking if a pixel is one of the three reserved colors, the alpha channel is ignored. So, if you use #0000FF as a transparency color, any pixels with #0000FF as the color will be treated as transparency regardless of their alpha channel or the color plate key's alpha channel.
 
 > **Note:** All of your bitmaps must be a power-of-two width and height (e.g. 32x256) unless the bitmap type is set to Sprites (generates sprite sheets instead of bitmap sequences) or Interface Bitmaps (generates no mipmaps).
 
