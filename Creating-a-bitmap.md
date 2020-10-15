@@ -4,6 +4,7 @@ This guide will tell you how to create a bitmap tag using invader-bitmap.
 - [Making the color plate](#making-the-color-plate)
     - [Choosing an image editor](#choosing-an-image-editor)
     - [Setting up the color plate](#setting-up-the-color-plate)
+        - [Color plate key](#color-plate-key)
 - [Creating the bitmap tag](#creating-the-bitmap-tag)
     - [Bitmap types](#bitmap-types)
     - [Bitmap formats](#bitmap-formats)
@@ -34,21 +35,31 @@ Please note that this tutorial will not teach you how to use an image editor. If
 
 A color plate is a bitmap that contains all bitmaps to be put into the image editor. Therefore, you should create a bitmap that can fit all of your bitmaps in it.
 
-On the top row of pixels, it can contain up to three reserved colors:
+### Color plate key
 
-- Transparency - This is used for spacing out individual pixels - must be blue (#0000FF) if sequence divider is not set
+A color plate can optionally have a color plate key. This is required for bitmap tags that have multiple bitmaps or sequences in it. A key can have up to three reserved colors:
+
+- Transparency - This is used for spacing out individual pixels
 - Sequence divider - This is used for separating bitmap sequences
 - Spacing - This is used for changing the horizontal registration point of a bitmap
 
 ![Example colors](https://i.imgur.com/rlKKuTo.png)
 
-These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap. Any color you don't want to specify should be left as transparency. The sequence divider and spacing color must also not match.
+These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap. You do not need to specify all three colors (simply leave them as the same color as transparency), but there are a few requirements for the key to be valid:
+- All pixels after the spacing color must be the same as transparency
+- Spacing, if set, must not be the same color as the sequence divider
+- If sequence divider is not set, then transparency must be #0000FF
 
-If there are more than three unique colors on the top row OR no sequence divider color is specified and the transparency color is NOT blue (#0000FF), then the whole color plate will be treated as one bitmap.
+The color plate is read slightly differently if you do not set a sequence divider color:
+- Spacing will be set to #00FFFF regardless of if you try to set it to anything else
+    - invader-bitmap will error if you try to set spacing to anything besides #00FFFF if sequence divider is not set, as this may produce unintended results if it simply ignored it like what tool.exe does
+- The transparency color will be treated as the sequence divider color
+
+> **Note:** When checking if a pixel is one of the three reserved colors, the alpha channel is ignored. So, if you use #0000FF as a transparency color, any pixels with #0000FF as the color will be treated as transparency regardless of their alpha channel or the color plate key's alpha channel.
 
 > **Note:** All of your bitmaps must be a power-of-two width and height (e.g. 32x256) unless the bitmap type is set to Sprites (generates sprite sheets instead of bitmap sequences) or Interface Bitmaps (generates no mipmaps).
 
-If you want to use a sequence divider, make sure the second row of the color plate is filled with the sequence divider color. Then, when you want to make another bitmap sequence, create another horizontal row in between the sequences.
+If you want to use a sequence divider, you can optionally fill the second row of the color plate with the sequence divider color. Then, when you want to make another bitmap sequence, create another horizontal row in between the sequences. If you aren't using a sequence divider, you can create sequences with horizontal rows of transparency color, instead.
 
 > **Note:** The sequence divider color is treated as transparency if the first pixel on a row is not the color. So, this color can be used for creating visual guides for editing purposes.
 
