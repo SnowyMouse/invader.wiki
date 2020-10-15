@@ -35,6 +35,8 @@ Please note that this tutorial will not teach you how to use an image editor. If
 
 A color plate is a bitmap that contains all bitmaps to be put into the image editor. Therefore, you should create a bitmap that can fit all of your bitmaps in it.
 
+If there is no valid color plate key, then the whole color plate is treated as a single bitmap.
+
 ### Color plate key
 
 A color plate can optionally have a color plate key. This is required for bitmap tags that have multiple bitmaps or sequences in it. A key can have up to three reserved colors:
