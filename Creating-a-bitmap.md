@@ -36,13 +36,15 @@ A color plate is a bitmap that contains all bitmaps to be put into the image edi
 
 On the top row of pixels, it can contain up to three reserved colors:
 
-- Transparency - This is used for spacing out individual pixels (required for the other two)
+- Transparency - This is used for spacing out individual pixels - must be blue (#0000FF) if sequence divider is not set
 - Sequence divider - This is used for separating bitmap sequences
 - Spacing - This is used for changing the horizontal registration point of a bitmap
 
 ![Example colors](https://i.imgur.com/rlKKuTo.png)
 
-These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap. Any color you don't want to specify should be left as transparency. The sequence divider and spacing color must also not match. If there are more than three unique colors on the top row, then the whole color plate will be treated as one bitmap.
+These colors are specific to the color plate, itself, and will be replaced with 100% transparent black if used in a bitmap. Therefore, you should pick three colors you do not intend to use in any bitmap. Any color you don't want to specify should be left as transparency. The sequence divider and spacing color must also not match.
+
+If there are more than three unique colors on the top row OR no sequence divider color is specified and the transparency color is NOT blue (#0000FF), then the whole color plate will be treated as one bitmap.
 
 > **Note:** All of your bitmaps must be a power-of-two width and height (e.g. 32x256) unless the bitmap type is set to Sprites (generates sprite sheets instead of bitmap sequences) or Interface Bitmaps (generates no mipmaps).
 
