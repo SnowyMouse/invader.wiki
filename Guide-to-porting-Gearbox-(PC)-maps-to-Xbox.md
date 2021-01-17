@@ -54,7 +54,7 @@ Besides a number of bugs introduced into the Gearbox renderer, there are some ac
 
 ### shader_model
 
-One feature of shader_model tags is that they can have multipurpose bitmaps. However, the channel order is different on each.
+One feature of shader_model tags is that they can have multipurpose bitmaps. However, the channel order is different on each version of the game.
 
 Usage                   | Xbox channel                                                        | Gearbox channel
 ------------------------|---------------------------------------------------------------------|--------------------------------------------------------------------
