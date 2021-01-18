@@ -2,25 +2,25 @@ This document is a guide for porting Halo PC maps to Xbox using Invader. The Xbo
 
 # Table of contents
 
-- Key differences between Xbox and Gearbox Halo
-    - Tag space limits
-    - File size limits
-    - Globals
-    - UI widgets
-    - Models
-    - Sound formats
-        - Converting
-    - Shader differences
-        - HUD meters
-            - Converting
-        - shader_model
-            - Converting
-        - shader_transparent_chicago_extended
-            - Converting
-            - Refactoring
-        - shader_transparent_generic
-            - Refactoring
-    - Bitmap formats
+- [Key differences between Xbox and Gearbox Halo](#key-differences-between-xbox-and-gearbox-halo)
+    - [Tag space limits](#tag-space-limits)
+    - [File size limits](#file-size-limits)
+    - [Globals](#globals)
+    - [UI widgets](#ui-widgets)
+    - [Models](#models)
+    - [Sound formats](#sound-formats)
+        - [Converting](#converting)
+    - [Shader differences](#shader-differences)
+        - [HUD meters](#hud-meters)
+            - [Converting](#converting-2)
+        - [shader_model](#shader_model)
+            - [Converting](#convering-3)
+        - [shader_transparent_chicago_extended](#shader_transparent_chicago_extended)
+            - [Converting](#converting-4)
+            - [Refactoring](#refactoring)
+        - [shader_transparent_generic](#shader_transparent_generic)
+            - [Refactoring](#refactoring-2)
+    - [Bitmap formats](#bitmap-formats)
 
 # Key differences between Xbox and Gearbox Halo
 
@@ -125,7 +125,9 @@ invader-convert can be used to convert shader_transparent_chicago_extended tags 
 $ invader-convert -T chicago-extended-to-chicago -t <input-tags-dir> <tag-path.shader_transparent_chicago_extended>
 ```
 
-You can then use invader-refactor to change all references to the new tag.
+#### Refactoring
+
+You can use invader-refactor to change all shader_transparent_chicago_extended references to the shader_transparent_chicago, if such tags are present.
 
 ```
 $ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -c shader_transparent_chicago_extended shader_transparent_chicago
