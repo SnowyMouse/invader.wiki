@@ -8,18 +8,20 @@ This document is a guide for porting Halo PC maps to Xbox using Invader. The Xbo
     - [Globals](#globals)
     - [UI widgets](#ui-widgets)
     - [Models](#models)
-    - [Sound formats](#sound-formats)
         - [Converting](#converting)
+        - [Refactoring](#refactoring)
+    - [Sound formats](#sound-formats)
+        - [Converting](#converting-2)
     - [Shader differences](#shader-differences)
         - [HUD meters](#hud-meters)
-            - [Converting](#converting-2)
+            - [Converting](#converting-3)
         - [shader_model](#shader_model)
-            - [Converting](#convering-3)
-        - [shader_transparent_chicago_extended](#shader_transparent_chicago_extended)
             - [Converting](#converting-4)
-            - [Refactoring](#refactoring)
-        - [shader_transparent_generic](#shader_transparent_generic)
+        - [shader_transparent_chicago_extended](#shader_transparent_chicago_extended)
+            - [Converting](#converting-5)
             - [Refactoring](#refactoring-2)
+        - [shader_transparent_generic](#shader_transparent_generic)
+            - [Refactoring](#refactoring-3)
     - [Bitmap formats](#bitmap-formats)
 
 # Key differences between Xbox and Gearbox Halo
@@ -53,7 +55,25 @@ Each version of the game use their own set of UI widget definitions. The Gearbox
 
 ## Models
 
-Xbox uses model tags and Gearbox Halo uses gbxmodel which has local nodes. Invader will refuse to compile a map that uses the wrong model type. Use invader-convert to convert between gbxmodels and models.
+Xbox uses model tags and Gearbox Halo uses gbxmodel which has local nodes. Invader will refuse to compile a map that uses the wrong model type.
+
+### Converting
+
+Use invader-convert to convert between gbxmodels and models.
+
+```
+$ invader-convert -T gbxmodel-to-model -t <input-tags-dir> <tag-path.gbxmodel>
+```
+
+### Refactoring
+
+Use invader-refactor to change all gbxmodel references to model. Note that all Halo Editing Kit tools (i.e. Sapien, Guerilla, tool.exe) will automatically associate model as gbxmodel.
+
+```
+$ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -c gbxmodel model
+```
+
+### Refactoring
 
 ## Sound formats
 
