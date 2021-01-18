@@ -155,12 +155,21 @@ $ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -c shader
 
 Gearbox removed the shader_transparent_generic shader from the game. This shader is used for a number of visual effects that cannot be properly replicated using any of the other shader tags. Gearbox Halo will not render anything if this shader is used, and Sapien will spam itself with errors, causing it to become unusable due to the lag. It is recommended to re-reference any shader_transparent_chicago and shader_transparent_chicago_extended tags as shader_transparent_generic with invader-refactor, as they are often times a better version of the shader.
 
+Note, however, that Sapien will complain about these tags being used if they are present, and this may heavily reduce editing performance in it.
+
 #### Refactoring
 
 You can use invader-refactor to change all references to the better tag class if they're available.
 
+This will change all shader_transparent_chicago_extended references to shader_transparent_generic if the generic tag exists.
+
 ```
 $ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -t <xbox-tags-dir> -c shader_transparent_chicago_extended shader_transparent_generic
+```
+
+This will change all shader_transparent_chicago references to shader_transparent_generic if the generic tag exists.
+
+```
 $ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -t <xbox-tags-dir> -c shader_transparent_chicago shader_transparent_generic
 ```
 
