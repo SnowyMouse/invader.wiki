@@ -35,9 +35,21 @@ Xbox uses model tags and Gearbox Halo uses gbxmodel which has local nodes. Invad
 
 ## Sound formats
 
-Xbox Halo cannot decode Ogg Vorbis, and it will refuse to play uncompressed 16-bit PCM. Such tags will have to be re-encoded as Xbox ADPCM. You can use [last-resort] to convert these tags if you do not have source data.
+Xbox Halo cannot decode Ogg Vorbis, and it will refuse to play uncompressed 16-bit PCM. Such tags will have to be re-encoded as Xbox ADPCM.
 
-## HUD meters
+### Converting
+
+You can use [last-resort] to convert these tags if you do not have source data.
+
+```
+$ last-resort -T sound-to-xbox-adpcm -t <input-tags-dir> -o <output-tags-dir> <tag-path.sound>
+```
+
+## Shader differences
+
+Besides a number of bugs introduced into the Gearbox renderer, there are some actual technical differences between Xbox and PC shaders.
+
+### HUD meters
 
 The channels used for HUD meters are flipped. As such, HUDs made for the Gearbox version are not compatible with the Xbox version and, as such, will not work correctly without conversion.
 
@@ -46,11 +58,15 @@ Usage | Xbox channel     | Gearbox channel
 Mask  | Alpha            | Luminosity (RGB)
 Meter | Luminosity (RGB) | Alpha
 
-The mask defines the shape of the meter. The meter the portion shown when the meter is at a given value. You can use [last-resort] to convert these tags if you do not have source data.
+The mask defines the shape of the meter. The meter the portion shown when the meter is at a given value.
 
-## Shader differences
+#### Converting
 
-Besides a number of bugs introduced into the Gearbox renderer, there are some actual technical differences between Xbox and PC shaders.
+You can use [last-resort] to convert HUD meters.
+
+```
+$ last-resort -T hud-meter-swap -t <input-tags-dir> -o <output-tags-dir> <tag-path.bitmap>
+```
 
 ### shader_model
 
@@ -63,17 +79,48 @@ Specular/detail mapping | Red ![red](https://via.placeholder.com/15/ff7777/00000
 Self illumination       | Green ![green](https://via.placeholder.com/15/77ff77/000000?text=+) | Green ![green](https://via.placeholder.com/15/77ff77/000000?text=+)
 Color change            | Blue ![blue](https://via.placeholder.com/15/7777ff/000000?text=+)   | Alpha
 
-Using a bitmap in the wrong channel order will cause issues with the appearance of the shader, so these will require conversion. You can use [last-resort] to convert these tags if you do not have source data.
+Using a bitmap in the wrong channel order will cause issues with the appearance of the shader, so these will require conversion.
+
+#### Converting
+
+You can use [last-resort] to convert multipurpose bitmaps.
+
+```
+$ last-resort -T multi-gbx-to-xbox -t <input-tags-dir> -o <output-tags-dir> <tag-path.bitmap>
+```
 
 ### shader_transparent_chicago_extended
 
 In order to support fixed function cards, Gearbox added a class shader_transparent_chicago_extended. These tags are functionally identical to shader_transparent_chicago except that they have a separate two stage maps for when the fixed function renderer is used. It is not worth supporting the fixed function renderer as it is completely broken, anyway, so shader_transparent_chicago_extended should be considered deprecated.
 
-Xbox Halo does not support shader_transparent_chicago_extended tags, and Invader will refuse to build an Xbox map with them. It is advised to convert these to regular shader_transparent_chicago tags, instead, and re-reference them. Or, if there is a shader_transparent_generic version of the tag, you should use that instead as it is often times a better version of the shader. invader-convert can be used to do this, and invader-refactor can be used to change all of the references to the better shader class.
+Xbox Halo does not support shader_transparent_chicago_extended tags, and Invader will refuse to build an Xbox map with them. It is advised to convert these to regular shader_transparent_chicago tags, instead, and re-reference them. Or, if there is a shader_transparent_generic version of the tag, you should use that instead as it is often times a better version of the shader.
+
+#### Converting
+
+invader-convert can be used to convert shader_transparent_chicago_extended tags into regular shader_transparent_chicago.
+
+```
+$ invader-convert -T chicago-extended-to-chicago -t <input-tags-dir> <tag-path.shader_transparent_chicago_extended>
+```
+
+You can then use invader-refactor to change all references to the new tag.
+
+```
+$ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -c shader_transparent_chicago_extended shader_transparent_chicago
+```
 
 ### shader_transparent_generic
 
 Gearbox removed the shader_transparent_generic shader from the game. This shader is used for a number of visual effects that cannot be properly replicated using any of the other shader tags. Gearbox Halo will not render anything if this shader is used, and Sapien will spam itself with errors, causing it to become unusable due to the lag. It is recommended to re-reference any shader_transparent_chicago and shader_transparent_chicago_extended tags as shader_transparent_generic with invader-refactor, as they are often times a better version of the shader.
+
+#### Refactoring
+
+You can use invader-refactor to change all references to the better tag class if they're available.
+
+```
+$ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -t <xbox-tags-dir> -c shader_transparent_chicago_extended shader_transparent_generic
+$ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -t <xbox-tags-dir> -c shader_transparent_chicago shader_transparent_generic
+```
 
 ## Bitmap formats
 
@@ -96,6 +143,6 @@ P8         | 8              | Yes
 16-bit     | 16             | Yes
 **32-bit** | **32**         | **No**
 
-P8 can be used for bumpmaps, although there may be some loss in quality. However, it won't suffer from block artifacts.
+P8 can be used for bumpmaps, although there may be some loss in quality. However, the benefit to using P8 is that there isn't any block artifacts.
 
 [last-resort]: https://github.com/SnowyMouse/last-resort
