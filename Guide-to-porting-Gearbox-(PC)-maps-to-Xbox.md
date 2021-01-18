@@ -73,8 +73,6 @@ Use invader-refactor to change all gbxmodel references to model. Note that all H
 $ invader-refactor -M no-move -t <input-tags-dir> -t <output-tags-dir> -c gbxmodel model
 ```
 
-### Refactoring
-
 ## Sound formats
 
 Xbox Halo cannot decode Ogg Vorbis, and it will refuse to play uncompressed 16-bit PCM. Such tags will have to be re-encoded as Xbox ADPCM.
