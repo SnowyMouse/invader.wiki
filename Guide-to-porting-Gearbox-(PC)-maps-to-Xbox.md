@@ -194,6 +194,6 @@ P8         | 8              | Yes
 16-bit     | 16             | Yes
 **32-bit** | **32**         | **No**
 
-P8 can be used for bumpmaps, although there may be some loss in quality. However, the benefit to using P8 is that there isn't any block artifacts.
+P8 can be used for bumpmaps and vector maps, although there may be some loss in quality. However, the benefit to using P8 is that there isn't any block artifacts, so it technically provides the best tradeoff.
 
 [last-resort]: https://github.com/SnowyMouse/last-resort
