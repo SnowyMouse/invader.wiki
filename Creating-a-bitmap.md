@@ -269,9 +269,9 @@ Spacing is determined by two things:
 - Mipmap count
 - Sprite placement
 
-Each mipmap count doubles the sprite spacing (which is one pixel by default) to ensure sprites are also separate on mipmaps. However, if a sprite is on a sprite sheet by itself, then it may not have any spacing applied to it. This means that more mipmaps may result in larger sprite sheets.
+Each mipmap count doubles the sprite spacing (which is one pixel by default) to ensure sprites are also separate on mipmaps. However, if a sprite is on a sprite sheet by itself, then it may not have any spacing applied to it unless spacing wouldn't change the size of the texture. This means that more mipmaps may result in larger sprite sheets.
 
-Also, all sprites with spacing will have a one pixel margin applied to them, resulting in the sprite effectively being bigger. This may affect some HUD elements, and as inconsistent as it is since you may not have any direct control over if a sprite ends up in a sprite sheet by itself, this behavior is required for stock Bungie HUDs to work properly.
+Also, all sprites that are not on a sprite sheet by themselves will have a one pixel margin applied to them, resulting in the sprite effectively being bigger. This may affect some HUD elements, and as inconsistent as it is since you may not have any direct control over if a sprite ends up in a sprite sheet by itself, this behavior is required for stock Bungie HUDs to work properly.
 
 [In the future, a flag may be added to disable adding margins](https://github.com/SnowyMouse/invader/issues/194), but this is only planned and not an option right now.
 
