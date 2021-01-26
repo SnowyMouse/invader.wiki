@@ -16,6 +16,9 @@ This guide will tell you how to create a bitmap tag using invader-bitmap.
 - [Previewing the bitmap tag](#previewing-the-bitmap-tag)
 - [Other bitmap types](#other-bitmap-types)
     - [Cube maps](#cube-maps)
+    - [Sprites](#sprites)
+        - [Budgeting](#budgeting)
+        - [Spacing and margins](#spacing-and-margins)
 
 # Making the color plate
 
@@ -82,12 +85,12 @@ Now that you have your color plate, you will need to make your bitmap tag. You c
 When creating a bitmap that doesn't exist, you will need to choose a bitmap type. You can do this in invader-bitmap with `-T <type>`.
 
 Type              | Notes
------------------ | ------------------------------------------------------------------------------
+----------------- | --------------------------------------------------------------------------------------------------------
 2d-textures       | Basic texture; must be power-of-two
 3d-textures       | Like 2D texture, but bitmap sequences are treated as depth
 interface-bitmaps | Like 2D texture, but no mipmaps or power-of-two
 cube-maps         | Like 2D texture, but six textures form a face (see [Cube maps](#cube-maps))
-sprites           | Like 2D texture, but no power-of-two requirement & sprite sheets are generated
+sprites           | Like 2D texture, but no power-of-two requirement & sprite sheets are generated (see [Sprites](#sprites))
 
 ## Bitmap formats
 
@@ -198,3 +201,75 @@ Cube maps are textures used for environment mapping (e.g. fake reflections). A c
 ![Example color plate cube map](https://i.imgur.com/kbXXGav.png)
 
 ![Example unrolled cube map bitmap](https://i.imgur.com/O8o4X7t.png)
+
+## Sprites
+
+Sprites are non-power of two bitmaps that are baked onto a power-of-two sprite sheet. This has a few advantages:
+- Hardware that has issues with non-power-of-two textures can use sprites.
+- Power-of-two sprite sheets can have mipmaps, thus they can be used with texture filtering. However, they may only have up to two mipmaps.
+- Because multiple sprites are in a sprite sheet (which is all one texture), fewer textures have to be loaded in the GPU.
+
+These are generally used for HUD elements, HUD meters, detail objects, and particles.
+
+### Budgeting
+
+You can control the maximum size and number of bitmaps by tweaking the sprite budget parameters. It may require some manual work, but it may be useful for saving more space, but you may run the risk of having sprite sequences not being fully contained in one bitmap which can potentially cause performance or graphical issues, or it may even cause the bitmap to not generate all.
+
+In invader-bitmap, setting budget count to 0 will ensure that all sprites in a sprite sequence are on the same sheet while still making a fair (but not quite as aggressive) attempt to save space, and in many cases, the space tradeoff is minimal (a few kilobytes, if any) anyway.
+
+Budgeting on:
+```
+$ invader-bitmap ui/hud/bitmaps/combined/hud_reticles -R -C 64 -B 64
+Found 15 bitmaps:
+    Bitmap #0: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #1: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #2: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #3: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #4: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #5: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #6: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #7: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #8: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #9: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #10: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #11: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #12: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #13: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #14: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+Total: 0.234 MiB
+```
+
+Budgeting off:
+```
+$ invader-bitmap ui/hud/bitmaps/combined/hud_reticles -R -C 0
+Found 14 bitmaps:
+    Bitmap #0: 128x128, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.062 MiB
+    Bitmap #1: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #2: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #3: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #4: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #5: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #6: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #7: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #8: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #9: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #10: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #11: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #12: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+    Bitmap #13: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
+Total: 0.266 MiB
+```
+
+In this case, only 32 KiB is saved.
+
+### Spacing and margins
+
+Spacing is determined by two things:
+- Mipmap count
+- Sprite placement
+
+Each mipmap count doubles the sprite spacing (which is one pixel by default) to ensure sprites are also separate on mipmaps. However, if a sprite is on a sprite sheet by itself, then it may not have any spacing applied to it. This means that more mipmaps may result in larger sprite sheets.
+
+Also, all sprites with spacing will have a one pixel margin applied to them, resulting in the sprite effectively being bigger. This may affect some HUD elements, and as inconsistent as it is since you may not have any direct control over if a sprite ends up in a sprite sheet by itself, this behavior is required for stock Bungie HUDs to work properly.
+
+[In the future, a flag may be added to disable adding margins](https://github.com/SnowyMouse/invader/issues/194), but this is only planned and not an option right now.
