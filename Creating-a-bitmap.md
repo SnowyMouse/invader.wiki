@@ -19,6 +19,7 @@ This guide will tell you how to create a bitmap tag using invader-bitmap.
     - [Sprites](#sprites)
         - [Budgeting](#budgeting)
         - [Spacing and margins](#spacing-and-margins)
+        - [Sprite usage](#sprite-usage)
 
 # Making the color plate
 
@@ -273,3 +274,13 @@ Each mipmap count doubles the sprite spacing (which is one pixel by default) to 
 Also, all sprites with spacing will have a one pixel margin applied to them, resulting in the sprite effectively being bigger. This may affect some HUD elements, and as inconsistent as it is since you may not have any direct control over if a sprite ends up in a sprite sheet by itself, this behavior is required for stock Bungie HUDs to work properly.
 
 [In the future, a flag may be added to disable adding margins](https://github.com/SnowyMouse/invader/issues/194), but this is only planned and not an option right now.
+
+### Sprite usage
+
+Sprite usage is mainly for specifying how the sprite will be used. In sprite generation, it determines the sprite sheet background.
+
+Value                  | Background                | Notes
+---------------------- | ------------------------- | -------------------------------------------------------------------------------------
+blend add subtract max | Black, fully transparent  | Default; used for most sprites, including HUD elements, particles, and detail objects
+multiply min           | 50% gray, 50% transparent | Useful for decals; try this if you see black borders on bullet holes
+double multiply        | White, fully opaque       | Useful for decals; alpha blends sprite pixels over white instead of replace
