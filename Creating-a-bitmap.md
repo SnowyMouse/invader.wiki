@@ -156,7 +156,7 @@ This is simple:
 
 - If you only intend to support Halo PC, use 32-bit color (`-F 32-bit`). By default, this is used.
 - If you intend to support the Xbox version, use DXT1 for textures that don't have alpha or 1-bit alpha, DXT3 for things that have definite shapes that need to be preserved in alpha, and DXT5 for things like alpha gradients (`-F dxt1`, `-F dxt3`, and `-F dxt5`).
-- If you are generating a height or vector map for the Xbox version, always use height map compression instead of DXT as it does not have block artifacting.
+    - If you are generating a height or vector map on Xbox, never use DXT as it has block artifacting that may end up being visible. Instead, use height map compression (P8) or 32-bit color.
 - If your bitmap is monochrome and you intend to support the Xbox version, use monochrome (`-F monochrome`). This format is ideal for HUDs, monochrome noise maps, and generally anything else that is monochrome.
 
 ## Generating the bitmap tag
