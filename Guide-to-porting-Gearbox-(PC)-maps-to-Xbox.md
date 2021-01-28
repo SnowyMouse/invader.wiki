@@ -98,7 +98,7 @@ Usage | Xbox channel      | Gearbox channel
 Mask  | Alpha             | Luminosity (RGB)
 Meter | Luminosity (RGB)* | Alpha
 
-*technically the Xbox version treats the blue channel as luminosity and ignores everything else, but you should use white to take advantage of monochrome's lossless space savings
+*NOTE: Technically the Xbox version treats the blue channel as luminosity and ignores everything else, but you should use white to take advantage of monochrome's lossless space savings (50% for A8Y8 and 75% for A8, Y8, and AY8).
 
 The mask defines the shape of the meter. The meter the portion shown when the meter is at a given value.
 
