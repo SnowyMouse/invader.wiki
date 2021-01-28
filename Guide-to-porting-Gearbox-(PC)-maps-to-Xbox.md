@@ -93,10 +93,12 @@ Besides a number of bugs introduced into the Gearbox renderer, there are some ac
 
 The channels used for HUD meters are flipped. As such, HUDs made for the Gearbox version are not compatible with the Xbox version and, as such, will not work correctly without conversion.
 
-Usage | Xbox channel     | Gearbox channel
-------|------------------|-----------------
-Mask  | Alpha            | Luminosity (RGB)
-Meter | Luminosity (RGB) | Alpha
+Usage | Xbox channel      | Gearbox channel
+------|-------------------|-----------------
+Mask  | Alpha             | Luminosity (RGB)
+Meter | Luminosity (RGB)* | Alpha
+
+*technically the Xbox version treats the blue channel as luminosity and ignores everything else, but you should use white to take advantage of monochrome's lossless space savings
 
 The mask defines the shape of the meter. The meter the portion shown when the meter is at a given value.
 
