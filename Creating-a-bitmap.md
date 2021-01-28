@@ -143,8 +143,8 @@ These formats were originally available on Xbox and do not work on Halo PC witho
 Format       | Storage  | Bits/px | Alpha   | RGB     | Notes
 ------------ | -------- | ------- | ------- | ------- | ---------------------
 monochrome   | A8Y8     | 16      | 8-bit   | 8-bit   | Intensity (R=G=B)
-monochrome   | A8       | 8       | 8-bit   |         | 100% intensity
-monochrome   | Y8       | 8       |         | 8-bit   | 100% alpha
+monochrome   | A8       | 8       | 8-bit   |         | 0% intensity (black)
+monochrome   | Y8       | 8       |         | 8-bit   | 100% alpha (opaque)
 palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
 
 ### Which bitmap format should I use?
