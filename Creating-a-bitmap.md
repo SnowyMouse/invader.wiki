@@ -105,8 +105,8 @@ These formats are uncompressed and use explicit (not interpolated) RGB and/or al
 
 The exact storage format used will depend on the bitmap:
 
-- If 32-bit is specified and all pixels have 100% alpha, then X8R8G8B8 is used. Otherwise, A8R8G8B8 is used.
-- If 16-bit is specified and all pixels have 100% alpha, then R5G6B5 is used. If pixels have either 0% or 100% alpha, A1R5G5B5 is used. Otherwise, A4R4G4B4 is used.
+- If 32-bit is specified and all pixels have 100% alpha, then X8R8G8B8 is used. Otherwise, A8R8G8B8 is used. This means that using alpha does not come at any cost of color depth.
+- If 16-bit is specified and all pixels have 100% alpha, then R5G6B5 is used. If pixels have either 0% or 100% alpha, A1R5G5B5 is used. Otherwise, A4R4G4B4 is used. This means that using alpha comes at the cost of color depth.
 
 Format   | Storage  | Bits/px | Alpha | Red   | Green | Blue  | Notes
 -------- | -------- | ------- | ----- | ----- | ----- | ----- | -------------------
@@ -138,7 +138,9 @@ dxt1 takes up very little space, but it's very lossy compression, and the image 
 
 ### More bitmap formats
 
-These formats were originally available on Xbox and do not work on Halo PC without a mod. They all use explicit RGB and/or alpha. Also, if you use monochrome with a monochrome bitmap used as input, then there will be no loss in quality, allowing for a really decent space savings.
+These formats were originally available on Xbox and do not work on Halo PC without a mod. They all use explicit RGB and/or alpha. If you generate a monochrome bitmap with a monochrome bitmap used as input, then there will be no loss in quality, allowing for a really decent and free space savings.
+
+For monochrome bitma
 
 Format       | Storage  | Bits/px | Alpha   | RGB     | Notes
 ------------ | -------- | ------- | ------- | ------- | ---------------------
@@ -153,8 +155,9 @@ palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
 This is simple:
 
 - If you only intend to support Halo PC, use 32-bit color (`-F 32-bit`). By default, this is used.
-- If you intend to support the Xbox version, use DXT1 for textures that don't have alpha, DXT3 for things that have definite shapes that need to be preserved in alpha, DXT5 for things like gradients (`-F dxt1`, `-F dxt3`, and `-F dxt5`).
-- If your bitmap is monochrome and you intend to support the Xbox version, use monochrome (`-F monochrome`). This format is ideal for HUDs.
+- If you intend to support the Xbox version, use DXT1 for textures that don't have alpha or 1-bit alpha, DXT3 for things that have definite shapes that need to be preserved in alpha, and DXT5 for things like alpha gradients (`-F dxt1`, `-F dxt3`, and `-F dxt5`).
+- If you are generating a height or vector map for the Xbox version, always use height map compression instead of DXT as it does not have block artifacting.
+- If your bitmap is monochrome and you intend to support the Xbox version, use monochrome (`-F monochrome`). This format is ideal for HUDs, monochrome noise maps, and generally anything else that is monochrome.
 
 ## Generating the bitmap tag
 
