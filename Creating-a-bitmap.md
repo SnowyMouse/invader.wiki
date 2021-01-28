@@ -109,10 +109,10 @@ The exact storage format used will depend on the bitmap:
 - If 16-bit is specified and all pixels have 100% alpha, then R5G6B5 is used. If pixels have either 0% or 100% alpha, A1R5G5B5 is used. Otherwise, A4R4G4B4 is used.
 
 Format   | Storage  | Bits/px | Alpha | Red   | Green | Blue  | Notes
--------- | -------- | ------- | ----- | ----- | ----- | ----- | ----------
+-------- | -------- | ------- | ----- | ----- | ----- | ----- | -------------------
 32-bit   | A8R8G8B8 | 32      | 8-bit | 8-bit | 8-bit | 8-bit |
-32-bit   | X8R8G8B8 | 32      |       | 8-bit | 8-bit | 8-bit | 100% alpha
-16-bit   | R5G6B5   | 16      |       | 5-bit | 6-bit | 5-bit | 100% alpha
+32-bit   | X8R8G8B8 | 32      |       | 8-bit | 8-bit | 8-bit | 100% alpha (opaque)
+16-bit   | R5G6B5   | 16      |       | 5-bit | 6-bit | 5-bit | 100% alpha (opaque)
 16-bit   | A1R5G5B5 | 16      | 1-bit | 5-bit | 5-bit | 5-bit |
 16-bit   | A4R4G4B4 | 16      | 4-bit | 4-bit | 4-bit | 4-bit |
 
@@ -127,7 +127,7 @@ These formats utilize block compression. Basically, each bitmap is separated int
 There is no difference in RGB quality between dxt1, dxt3, or dxt5. The only difference is in how alpha is handled. Therefore, if dxt3 or dxt5 is specified and a bitmap does not have transparency, then dxt1 will automatically be used to keep the size as small as possible.
 
 Format | Bits/px | Alpha              | Notes
------- | ------- | ------------------ | ----------------------------------------------
+------ | ------- | ------------------ | --------------------------------------
 DXT1   | 4       |                    | Can optionally use 1-bit alpha
 DXT3   | 8       | 4-bit explicit     | Better for shapes like HUDs
 DXT5   | 8       | 4-bit interpolated | Better for alpha gradients like clouds
