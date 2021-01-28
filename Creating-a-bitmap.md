@@ -127,8 +127,8 @@ These formats utilize block compression. Basically, each bitmap is separated int
 There is no difference in RGB quality between dxt1, dxt3, or dxt5. The only difference is in how alpha is handled. Therefore, if dxt3 or dxt5 is specified and a bitmap does not have transparency, then dxt1 will automatically be used to keep the size as small as possible.
 
 Format | Bits/px | Alpha              | Notes
------- | ------- | ------------------ | --------------------------------------
-DXT1   | 4       |                    | 100% alpha
+------ | ------- | ------------------ | ----------------------------------------------
+DXT1   | 4       |                    | Can optionally use 1-bit alpha
 DXT3   | 8       | 4-bit explicit     | Better for shapes like HUDs
 DXT5   | 8       | 4-bit interpolated | Better for alpha gradients like clouds
 
