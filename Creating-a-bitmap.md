@@ -101,8 +101,6 @@ In some cases, when creating a new bitmap tag, you may want to choose a format. 
 
 These formats are uncompressed and use explicit (not interpolated) RGB and/or alpha values. This results in higher quality bitmaps than using any of the block compressed formats, but it comes with a file size tradeoff.
 
-> **Note:** 32-bit environment_shader maps are slightly buggy on stock Halo: Combat Evolved without a mod.
-
 The exact storage format used will depend on the bitmap:
 
 - If 32-bit is specified and all pixels have 100% alpha, then X8R8G8B8 is used. Otherwise, A8R8G8B8 is used. This means that using alpha does not come at any cost of color depth.
