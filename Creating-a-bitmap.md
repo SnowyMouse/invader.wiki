@@ -99,7 +99,7 @@ In some cases, when creating a new bitmap tag, you may want to choose a format. 
 
 ### Uncompressed bitmap formats
 
-These formats are uncompressed and use explicit (not interpolated) RGB and/or alpha values. This results in higher quality bitmaps than using any of the block compressed formats, but it comes with a file size tradeoff.
+These formats are uncompressed and use explicit (not interpolated) RGB and/or alpha values. In many cases, this results in higher quality bitmaps than using any of the block compressed formats, but it comes with a file size tradeoff.
 
 The exact storage format used will depend on the bitmap:
 
@@ -116,11 +116,11 @@ Format   | Storage  | Bits/px | Alpha | Red   | Green | Blue  | Notes
 
 32-bit color and monochrome (with monochrome input) have zero quality loss. Unfortunately, Halo PC does not support monochrome, and it'd easily be the best choice for monochrome textures like HUD masks. So, the best format with zero loss in quality is 32-bit color. Obviously, this results in a larger file size, with a 1024x1024 bitmap taking up ~5.3 MiB and a 2048x2048 bitmap taking up ~21.3 MiB, with mipmaps included for both. Most bitmaps aren't going to be this big, so using 32-bit bitmaps for every single bitmap in a map file will probably only result in your map being around 200-400 MiB depending on the size of the map.
 
-16-bit color works well on some textures without any noticeable impact, such as noise maps and some simple textures, but it is subject to banding due to a lack of color depth. The color depth also gets significantly worse if you use an alpha channel.
+16-bit color works well on some textures without any noticeable impact, such as noise maps and some simple textures, but it is subject to banding due to a lack of color depth. The color depth also gets significantly worse if you use an alpha channel and even worse if you use more than 1-bit alpha. Dithering can be used to mitigate color banding, resulting in some textures looking even better than DXT thanks to no block artifacting.
 
 ### Block-compressed bitmap formats
 
-These formats utilize block compression. Basically, each bitmap is separated into 4x4 blocks, and each block has two 16-bit (R5G6B5) colors which are interpolated at runtime. This provides massive space savings but at a significant loss in quality. Since the smallest block is 4x4, then mipmaps smaller than 4x4 will not be generated, nor will you be able to make bitmaps smaller than 4x4 while still being block-compressed.
+These formats utilize block compression. Basically, each bitmap is separated into 4x4 blocks, and each block has two 16-bit (R5G6B5) colors which are interpolated at runtime. This provides massive space savings but at a significant loss in quality, but there may be less color banding than explicit 16-bit color.
 
 There is no difference in RGB quality between dxt1, dxt3, or dxt5. The only difference is in how alpha is handled. Therefore, if dxt3 or dxt5 is specified and a bitmap does not have transparency, then dxt1 will automatically be used to keep the size as small as possible.
 
@@ -130,13 +130,13 @@ DXT1   | 4       |                    | Can optionally use 1-bit alpha
 DXT3   | 8       | 4-bit explicit     | Better for shapes like HUDs
 DXT5   | 8       | 4-bit interpolated | Better for alpha gradients like clouds
 
-dxt1 takes up very little space, but it's very lossy compression, and the image will lose finer details as a result - an issue that 16-bit often does not have. As such, it's quite bad on HUDs, detail maps, bumpmaps, and multipurpose maps, and, in our opinion, literally anything else. dxt3 and dxt5 use dxt1 for color, only differing in how alpha works. Alpha is explicit on dxt3, thus dxt3 works better for things that need definite shape such as HUD backgrounds. It will result in banding on gradients, however. dxt5 compresses alpha to be interpolated like the color, so it works better for more things than dxt3.
+dxt1 is very lossy compression, and the image will lose finer details as a result and may have block artifacting even with the best dxt1 compressors - issues that even 16-bit often does not have. As such, it's quite bad on HUDs, detail maps, bumpmaps, and multipurpose maps, and, in our opinion, literally anything else. dxt3 and dxt5 use dxt1 for color, only differing in how alpha works. Alpha is explicit on dxt3, thus dxt3 works better for things that need definite shape such as HUD backgrounds. It will result in banding on gradients, however. dxt5 compresses alpha to be interpolated like the color, so it works better for more things than dxt3.
 
-> **Note:** Unless you intend to support the Xbox version of the game, it is not recommended to use block compression.
+That being said, it provides a large space savings over 32-bit color and may be useful for creating maps for the Xbox due to the strict file size and memory limits.
 
 ### More bitmap formats
 
-These formats were originally available on Xbox and do not work on Halo PC without a mod. They all use explicit RGB and/or alpha. If you generate a monochrome bitmap with a monochrome bitmap used as input, then there will be no loss in quality, allowing for a really decent and free space savings.
+These formats were originally available on Xbox and do not work on Halo PC without a mod. They all use explicit RGB and/or alpha. Also, if you generate a monochrome bitmap with a monochrome bitmap used as input, then there will be no loss in quality, allowing for significant space savings over 32-bit and sometimes even 16-bit color.
 
 For monochrome bitma
 
