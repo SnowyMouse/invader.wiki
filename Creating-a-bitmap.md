@@ -138,12 +138,10 @@ That being said, it provides a large space savings over 32-bit color and may be 
 
 These formats were originally available on Xbox and do not work on Halo PC without a mod. They all use explicit RGB and/or alpha. Also, if you generate a monochrome bitmap with a monochrome bitmap used as input, then there will be no loss in quality, allowing for significant space savings over 32-bit and sometimes even 16-bit color.
 
-For monochrome bitma
-
 Format       | Storage  | Bits/px | Alpha   | RGB     | Notes
 ------------ | -------- | ------- | ------- | ------- | ---------------------
 monochrome   | A8Y8     | 16      | 8-bit   | 8-bit   | Intensity (R=G=B)
-monochrome   | AY8      | 8       | 8-bit   |         | Intensity = Alpha
+monochrome   | AY8      | 8       | 8-bit   | (8-bit) | Intensity = Alpha
 monochrome   | A8       | 8       | 8-bit   |         | 0% intensity (black)
 monochrome   | Y8       | 8       |         | 8-bit   | 100% alpha (opaque)
 palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
