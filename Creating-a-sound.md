@@ -32,39 +32,39 @@ If the sound tag does not exist, you will need to choose the sound class. The so
 
 Sound class                         | Notes                                 
 ----------------------------------- | -----------------------------------------
-ambient-computers                   | 
-ambient-machinery                   | 
-ambient-nature                      | 
-device-computers                    | 
-device-door                         | 
-device-force-field                  | 
-device-machinery                    | 
-device-nature                       | 
-first-person-damage                 | 
-game-event                          | 
+ambient_computers                   | 
+ambient_machinery                   | 
+ambient_nature                      | 
+device_computers                    | 
+device_door                         | 
+device_force_field                  | 
+device_machinery                    | 
+device_nature                       | 
+first_person_damage                 | 
+game_event                          | 
 music                               | Only one music sound can play at a time
-object-impacts                      | 
-particle-impacts                    | 
-projectile-impact                   | 
-projectile-detonation               | 
-scripted-dialog-force-unspatialized | Generates mouth data
-scripted-dialog-other               | Generates mouth data
-scripted-dialog-player              | Generates mouth data
-scripted-effect                     | 
-slow-particle-impacts               | 
-unit-dialog                         | Generates mouth data
-unit-footsteps                      | 
-vehicle-collision                   | 
-vehicle-engine                      | 
-weapon-charge                       | 
-weapon-empty                        | 
-weapon-fire                         | 
-weapon-idle                         | 
-weapon-overheat                     | 
-weapon-ready                        | 
-weapon-reload                       | 
+object_impacts                      | 
+particle_impacts                    | 
+projectile_impact                   | 
+projectile_detonation               | 
+scripted_dialog_force_unspatialized | Generates mouth data
+scripted_dialog_other               | Generates mouth data
+scripted_dialog_player              | Generates mouth data
+scripted_effect                     | 
+slow_particle_impacts               | 
+unit_dialog                         | Generates mouth data
+unit_footsteps                      | 
+vehicle_collision                   | 
+vehicle_engine                      | 
+weapon_charge                       | 
+weapon_empty                        | 
+weapon_fire                         | 
+weapon_idle                         | 
+weapon_overheat                     | 
+weapon_ready                        | 
+weapon_reload                       | 
 
-You only need to input a class if you are creating a new sound tag or you want to change the class of an existing sound tag. If you are creating the sound with invader-sound, you can provide a class with the -c argument (e.g. `-c projectile-impact).
+You only need to input a class if you are creating a new sound tag or you want to change the class of an existing sound tag. If you are creating the sound with invader-sound, you can provide a class with the -c argument (e.g. `-c projectile_impact).
 
 ## Split permutations
 
@@ -96,11 +96,11 @@ FLAC, on the other hand, is compressed and supports up to 32-bit integer PCM sam
 
 This is simple:
 
-- If you are creating a sound for the Xbox version of the game, use Xbox ADPCM (`-F xbox-adpcm`).
+- If you are creating a sound for the Xbox version of the game, use Xbox ADPCM (`-F xbox_adpcm`).
 - If you are creating a sound for the PC version of the game:
-    - Use 16-bit PCM if you are okay with a mod requirement and high bitrate (`-F 16-bit-pcm`)
-    - Use Ogg Vorbis if you are creating a lengthy sound that isn't played very often such as music and dialogue (`-F ogg-vorbis`)
-    - Use Xbox ADPCM if you are creating a sound that is played frequently and you want to support unmodified Halo PC (`-F xbox-adpcm`)
+    - Use 16-bit PCM if you are okay with a mod requirement and high bitrate (`-F 16-bit_pcm`)
+    - Use Ogg Vorbis if you are creating a lengthy sound that isn't played very often such as music and dialogue (`-F ogg_vorbis`)
+    - Use Xbox ADPCM if you are creating a sound that is played frequently and you want to support unmodified Halo PC (`-F xbox_adpcm`)
 
 ## Resampling and remixing
 
@@ -117,7 +117,7 @@ So, if you intend to support the original Halo PC and Xbox games, then if your i
 Now that you've decided on what format, class, and sampling settings, you can create the sound tag. For example, if your sound tag is `characters/dog/sounds/whine` and you want it to be Ogg Vorbis with 0.6 compression, you can use this command to generate the sound tag:
 
 ```
-invader-sound characters/dog/sounds/whine -F ogg-vorbis -l 0.6 -c unit-dialog
+invader-sound characters/dog/sounds/whine -F ogg_vorbis -l 0.6 -c unit_dialog
 ```
 
 # Previewing the sound tag
