@@ -79,8 +79,6 @@ These are the different audio formats that invader-sound supports, assuming a 16
 Format                | Bitrate (44100 Hz stereo) | Type
 --------------------- | ------------------------- | ---------------------------
 16-bit PCM            | 1411.2 kbps               | Lossless
-FLAC       (`-l 0.8`) | ~875   kbps (on average)  | Lossless; FLAC 8 (best)
-FLAC       (`-l 0.5`) | ~900   kbps (on average)  | Lossless; FLAC 5 (faster)
 Ogg Vorbis (`-l 1`)   | ~500   kbps (on average)  | Lossy; Max quality
 Ogg Vorbis (`-l 0.5`) | ~160   kbps (on average)  | Lossy; Transparent quality
 Ogg Vorbis (`-l 0.3`) | ~112   kbps (on average)  | Lossy; Oggenc default
@@ -89,8 +87,6 @@ Xbox ADPCM            | ~390.8 kbps               | Lossy
 Ogg Vorbis provides a good tradeoff in terms of bitrate and quality. Using 0.5 is considered "transparent" (unnoticeable quality loss) provided you use a lossless audio input (if not, then you may need to use a higher quality value), and this also gives you lower bitrate and better quality than Xbox ADPCM. However, Halo PC does not cache it very well, and it is slow to decode. Xbox ADPCM, on the other hand, does not compress as efficiently as Ogg Vorbis, but it decodes faster, and on Xbox, it's more-or-less loaded directly.
 
 Using 16-bit PCM requires little to no processing, making it the fastest format to decode since it more-or-less gets loaded directly, but it does have a very high bitrate. This can make sounds become massive really quickly. You will need a mod (e.g. Chimera) to enable support, as while it is supported by the Halo engine, it is disabled.
-
-FLAC, on the other hand, is compressed and supports up to 32-bit integer PCM samples. This makes it more flexible and better in bitrate, but it does not work on Halo PC, and invader-build will not allow you to build Halo PC or Xbox maps with FLAC.
 
 ### Which audio format should I use?
 
