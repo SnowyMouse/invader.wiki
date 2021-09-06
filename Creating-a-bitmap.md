@@ -142,7 +142,7 @@ Format       | Storage  | Bits/px | Alpha   | RGB     | Notes
 ------------ | -------- | ------- | ------- | ------- | ---------------------
 monochrome   | A8Y8     | 16      | 8-bit   | 8-bit   | Intensity (R=G=B)
 monochrome   | AY8      | 8       | 8-bit   | (8-bit) | Intensity = Alpha
-monochrome   | A8       | 8       | 8-bit   |         | 0% intensity (black)
+monochrome   | A8       | 8       | 8-bit   |         | 100% intensity (white)
 monochrome   | Y8       | 8       |         | 8-bit   | 100% alpha (opaque)
 palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
 
