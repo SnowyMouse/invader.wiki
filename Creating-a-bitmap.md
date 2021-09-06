@@ -217,7 +217,7 @@ These are generally used for HUD elements, HUD meters, detail objects, and parti
 
 ### Budgeting
 
-You can control the maximum size and number of bitmaps by tweaking the sprite budget parameters. It may require some manual work, but it may be useful for saving more space. However, you may run the risk of having sprite sequences not being fully contained in one bitmap which can potentially cause performance or graphical issues, or it may even cause the bitmap to not generate all.
+You can control the maximum size and number of bitmaps by tweaking the sprite budget parameters. It may require some manual work, but it may be useful for saving more space. However, you may run the risk of having sprite sequences not being fully contained in one bitmap which can potentially cause performance or graphical issues, or it may even cause the bitmap to not generate at all.
 
 In invader-bitmap, setting budget count to 0 will ensure that all sprites in a sprite sequence are on the same sheet while still making a fair (but not quite as aggressive) attempt to save space, and in many cases, the space tradeoff is minimal (a few kilobytes, if any) anyway.
 
