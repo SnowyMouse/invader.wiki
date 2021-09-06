@@ -141,10 +141,10 @@ These formats only work on the Xbox version of Halo: Combat Evolved and the MCC 
 Format       | Storage  | Bits/px | Alpha   | RGB     | Notes
 ------------ | -------- | ------- | ------- | ------- | ---------------------
 monochrome   | A8Y8     | 16      | 8-bit   | 8-bit   | 
-monochrome   | AY8      | 8       | 8-bit   | (8-bit) | luminosity = Alpha
+monochrome   | AY8      | 8       | 8-bit   | (8-bit) | luminosity = alpha
 monochrome   | A8       | 8       | 8-bit   |         | 100% luminosity (white)
 monochrome   | Y8       | 8       |         | 8-bit   | 100% alpha (opaque)
-palettized   | P8       | 8       | Indexed | Indexed | Bump compression only
+palettized   | P8       | 8       | Indexed | Indexed | bump compression only
 
 ### Which bitmap format should I use?
 
