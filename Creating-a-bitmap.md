@@ -219,49 +219,36 @@ These are generally used for HUD elements, HUD meters, detail objects, and parti
 
 You can control the maximum size and number of bitmaps by tweaking the sprite budget parameters. It may require some manual work, but it may be useful for saving more space. However, you may run the risk of having sprite sequences not being fully contained in one bitmap which can potentially cause performance or graphical issues, or it may even cause the bitmap to not generate at all.
 
-In invader-bitmap, setting budget count to 0 will ensure that all sprites in a sprite sequence are on the same sheet while still making a fair (but not quite as aggressive) attempt to save space, and in many cases, the space tradeoff is minimal (a few kilobytes, if any) anyway.
+Setting budget count to 0 will ensure that all sprites in a sprite sequence are on the same sheet, often times putting everything on the same sprite sheet.
 
 Budgeting on:
 ```
 $ invader-bitmap ui/hud/bitmaps/combined/hud_reticles -R -C 64 -B 64
 Found 15 bitmaps:
-    Bitmap #0: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #1: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #2: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #3: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #4: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #5: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #6: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #7: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #8: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #9: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #10: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #11: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #12: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #13: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #14: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-Total: 0.234 MiB
+    Bitmap #0: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #1: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #2: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #3: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #4: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #5: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #6: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #7: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #8: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #9: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #10: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #11: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #12: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #13: 64x64, 0 mipmaps, AY8 (8-bit monochrome) - 0.004 MiB
+    Bitmap #14: 64x64, 0 mipmaps, A8Y8 (16-bit monochrome) - 0.008 MiB
+Total: 0.062 MiB
 ```
 
 Budgeting off:
 ```
 $ invader-bitmap ui/hud/bitmaps/combined/hud_reticles -R -C 0
-Found 14 bitmaps:
-    Bitmap #0: 128x128, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.062 MiB
-    Bitmap #1: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #2: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #3: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #4: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #5: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #6: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #7: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #8: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #9: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #10: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #11: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #12: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-    Bitmap #13: 64x64, 0 mipmaps, A8R8G8B8 (32-bit color) - 0.016 MiB
-Total: 0.266 MiB
+Found 1 bitmap:
+    Bitmap #0: 512x256, 0 mipmaps, A8Y8 (16-bit monochrome) - 0.250 MiB
+Total: 0.250 MiB
 ```
 
 In this case, only 32 KiB is saved.
