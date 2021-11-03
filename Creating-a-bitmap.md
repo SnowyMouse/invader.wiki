@@ -251,7 +251,7 @@ Found 1 bitmap:
 Total: 0.250 MiB
 ```
 
-In this case, only 32 KiB is saved.
+In this case, over 192 KiB was saved by creating 14 extra bitmaps instead of fitting all of the reticles in one large bitmap.
 
 ### Spacing and margins
 
