@@ -261,7 +261,7 @@ Spacing is determined by two things:
 
 If there is only one mipmap, then spacing is set to 1 pixel on the edge. Otherwise, spacing is set to 4 pixels on the edge. However, if a sprite is on a sprite sheet by itself, then it may not have any spacing applied to it. This may affect some HUD elements, and as inconsistent as it is since you may not have any direct control over if a sprite ends up in a sprite sheet by itself, this behavior is required for stock Bungie HUDs to work properly.
 
-[In the future, a flag may be added to disable adding margins](https://github.com/SnowyMouse/invader/issues/194), but this is only planned and not an option right now.
+[In the future, a flag may be added to disable adding margins](https://github.com/SnowyMouse/invader/issues/194), but this is only being considered and is not an option right now, nor is it guaranteed to be one.
 
 ### Sprite usage
 
